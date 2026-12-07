@@ -4,8 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#E23A7B">
-    <title>บันทึกพิกัดเคส</title>
-    <link rel="icon" type="image/x-icon" href="https://img2.pic.in.th/.125c3f8da705077d6f.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="พม.ชลบุรี">
+    <title>คลังระบบงาน</title>
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
     <style>
       html, body { margin:0; padding:0; height:100%; width:100%; background:#FFF5F9; }
       iframe { border:0; width:100%; height:100vh; height:100dvh; display:block; }
@@ -13,9 +20,19 @@
   </head>
   <body>
     <iframe
-      src="https://script.google.com/macros/s/AKfycbyI1iX01rdr74UbW3uGEsBqOyhPzn2II1rjg8pcOzmkYn3ll1l4VLzUJCE4oS5SePumLg/exec"
-      title="ระบบบันทึกพิกัดเคส"
+      src="https://script.google.com/macros/s/AKfycby7ax0zgJfF4kzO2KybcbV6Vj0Up9BFkwNpahD9pP2uBNptdtB3DHSaHp3FjipkL0RE/exec"
+      title="กองทุนผู้สูงอายุ จังหวัดชลบุรี"
       allow="geolocation *">
     </iframe>
+
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('sw.js').catch(function (err) {
+            console.error('SW register failed:', err);
+          });
+        });
+      }
+    </script>
   </body>
 </html>
